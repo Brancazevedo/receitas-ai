@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubra receitas culinárias de várias partes do mundo.">
+  <title>Receitas por AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <h1>🍽️ Receitas por AI</h1>
+    <p>Descubra pratos de todo o mundo.</p>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="titulo-busca">
+      <h2 id="titulo-busca" class="visualmente-oculto">Buscar receitas</h2>
+      <form id="form-busca" class="form-busca" role="search">
+        <label for="campo-busca" class="visualmente-oculto">Nome do prato</label>
+        <input type="search" id="campo-busca" placeholder="Ex.: Arrabiata, Chicken, Pie..." required>
+        <button type="submit">Buscar</button>
+      </form>
+
+      <div class="filtro-local">
+        <label for="campo-filtro">Filtrar resultados exibidos:</label>
+        <input type="text" id="campo-filtro" placeholder="Digite parte do nome">
+      </div>
+    </section>
+
+    <nav aria-label="Categorias de receitas">
+      <h2 class="subtitulo">Categorias</h2>
+      <div id="categorias" class="categorias"></div>
+    </nav>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados" class="subtitulo">Receitas</h2>
+      <div id="resultados" class="grade"></div>
+    </section>
+  </main>
+
+  <dialog id="detalhes" aria-labelledby="detalhes-titulo">
+    <article id="detalhes-conteudo"></article>
+    <button type="button" id="fechar-detalhes" class="btn-fechar">Fechar</button>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Dados: <a href="https://www.themealdb.com/api.php" target="_blank" rel="noopener">TheMealDB</a> · Projeto de Branca Azevedo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

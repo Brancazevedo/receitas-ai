@@ -1,0 +1,193 @@
+/* ===== Variáveis e reset ===== */
+:root {
+  --cor-principal: #d9480f;
+  --cor-principal-escura: #a63708;
+  --cor-fundo: #fff8f1;
+  --cor-card: #ffffff;
+  --cor-texto: #2b2b2b;
+  --cor-suave: #6b6b6b;
+  --raio: 12px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Layout ===== */
+.cabecalho {
+  background: var(--cor-principal);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.subtitulo { margin: 1.5rem 0 0.75rem; font-size: 1.25rem; }
+
+.rodape {
+  text-align: center;
+  padding: 1rem;
+  color: var(--cor-suave);
+  font-size: 0.9rem;
+}
+
+/* ===== Formulários ===== */
+.form-busca { display: flex; gap: 0.5rem; }
+
+input[type="search"],
+input[type="text"] {
+  flex: 1;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #e0cfc0;
+  border-radius: var(--raio);
+  font-size: 1rem;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffa94d;
+  outline-offset: 2px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--raio);
+  padding: 0.65rem 1.1rem;
+  font-size: 1rem;
+  background: var(--cor-principal);
+  color: #fff;
+}
+button:hover { background: var(--cor-principal-escura); }
+
+.filtro-local {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.filtro-local input { max-width: 280px; }
+
+/* ===== Categorias ===== */
+.categorias { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.btn-categoria {
+  background: #fff;
+  color: var(--cor-principal);
+  border: 2px solid var(--cor-principal);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+}
+.btn-categoria:hover,
+.btn-categoria.ativa {
+  background: var(--cor-principal);
+  color: #fff;
+}
+
+/* ===== Mensagens ===== */
+.mensagem { margin: 1rem 0; font-weight: 600; min-height: 1.5rem; }
+.mensagem.erro { color: #c92a2a; }
+.mensagem.carregando { color: var(--cor-suave); }
+
+/* ===== Cartões ===== */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--cor-card);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card.favorita { outline: 3px solid #fab005; }
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.card-corpo {
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.card-corpo h3 { font-size: 1.05rem; }
+.card-meta { color: var(--cor-suave); font-size: 0.9rem; }
+
+.card-acoes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.card-acoes .btn-detalhes { flex: 1; }
+
+.btn-favorito {
+  background: #fff;
+  color: #e67700;
+  border: 2px solid #fab005;
+  padding: 0.4rem 0.7rem;
+}
+.btn-favorito[aria-pressed="true"] { background: #fab005; color: #fff; }
+
+/* ===== Modal de detalhes ===== */
+dialog {
+  border: none;
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  width: min(700px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+#detalhes-conteudo h2 { margin-bottom: 0.5rem; }
+#detalhes-conteudo img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: var(--raio);
+  margin: 0.5rem 0;
+}
+#detalhes-conteudo h3 { margin: 1rem 0 0.4rem; }
+#detalhes-conteudo ul { padding-left: 1.2rem; }
+#detalhes-conteudo p { white-space: pre-line; }
+
+.btn-fechar { margin-top: 1rem; width: 100%; }
+
+/* ===== Responsivo ===== */
+@media (max-width: 480px) {
+  .form-busca { flex-direction: column; }
+  .filtro-local input { max-width: 100%; width: 100%; }
+}
