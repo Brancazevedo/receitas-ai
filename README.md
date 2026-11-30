@@ -1,4 +1,4 @@
-# Receitas por AI
+# Receitas por AI - FE3
 
 Aplicação web para descobrir receitas culinárias de várias partes do mundo.
 
